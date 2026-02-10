@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine's Day for Petra</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+      overflow-x: hidden;
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 1s ease;
+    }
+
+    .envelope-intro {
+      background: #f7e1e8;
+      padding: 3rem 4rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      cursor: pointer;
+      font-size: 3rem;
+      transition: transform 0.8s ease;
+    }
+
+    .envelope-intro.open { transform: scale(1.2) rotateX(20deg); }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 0, 100, 0.7);
+      animation: fall linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes fall { to { transform: translateY(110vh); } }
+
+    header { text-align: center; padding: 2rem 1rem 1rem; color: #7a1f3d; position: relative; z-index: 1; }
+    h1 { font-size: 3rem; margin-bottom: 0.5rem; }
+    .countdown { font-size: 1.2rem; }
+    .quote { margin-top: 1rem; font-family: 'Great Vibes', cursive; font-size: 1.8rem; }
+
+    .card {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter {
+      background: #f7e1e8;
+      border-radius: 15px;
+      padding: 2rem;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #3a3a3a;
+    }
+
+    .letter-signature {
+      margin-top: 2rem;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: #7a1f3d;
+    }
+
+    .gallery {
+      border: 12px solid pink;
+      padding: 1rem;
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      object-fit: contain;
+    }
+
+    .map {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border-radius: 20px;
+      background: #fdf0f5;
+      text-align: center;
+      color: #7a1f3d;
+    }
+
+    footer { text-align: center; padding: 2rem; color: #7a1f3d; }
+  </style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <div class="envelope-intro" id="openEnvelope">💌</div>
+</div>
+
+<header>
+  <h1>Happy Valentine's Day, Petra 💖</h1>
+  <div class="countdown" id="countdown"></div>
+  <div class="quote">“Tom holland? man what the fuck. man ion wanna talk to your bitch ass!”</div>
+</header>
+
+<div class="card">
+
+  <div class="letter">
+    <p>So heh… I’m writing this for you as we speak, and I’ve been really happy in our relationship.
+      I know I get mad a lot sometimes because of some of the things I don’t exactly like.
+      This is my first time making something like this for someone, since I can’t actually make a physical note or anything,
+      but I hope you like this, heh…</p>
+
+    <p>I basically just created a website from the ground up, which, by the way, wasn’t that hard,
+      so don’t worry about that part at all. Erm, also, if the text does sound a little weird,
+      that’s because I’ll use an app to fix my poor grammar. But back to the main point —
+      I just wanted to say thank you.</p>
+
+    <p>I haven’t felt the way I feel with you with anybody else, and that goes for even real-life people as well.
+      You’re so smart, so pretty, and lowkirkenuiely the nicest person I know.
+      I’m glad that I stuck around and spent all the time I did with you,
+      because it led to the best relationship I’ve ever had.</p>
+
+    <p>You will make it to college — I know you can do it.
+      Others may tell you otherwise, and they may discourage you, but I never will,
+      because I will be here to help you achieve it myself.
+      The same goes for the rest of your life — I will always be here to help you, Petra,
+      because I love you.</p>
+
+    <p>Happy Valentine’s, baby!!!</p>
+
+    <div class="letter-signature">💌</div>
+  </div>
+
+  <input type="file" id="photoUpload" multiple accept="image/*" style="display:none;">
+  <div class="gallery" id="gallery"></div>
+
+  <div class="map">
+    <h3>Our Memory Map</h3>
+  </div>
+</div>
+
+<footer>Made by Brandon ❤️</footer>
+
+<audio id="music" loop preload="auto">
+  <source src="girl in red - we fell in love in october - girl in red.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  /* Falling hearts */
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = '❤';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = 3 + Math.random() * 5 + 's';
+    h.style.fontSize = 12 + Math.random() * 24 + 'px';
+    document.body.appendChild(h);
+  }
+
+  /* Music logic */
+  const music = document.getElementById('music');
+  document.getElementById('openEnvelope').onclick = async () => {
+    document.getElementById('intro').style.opacity = 0;
+    setTimeout(() => document.getElementById('intro').remove(), 1000);
+
+    music.volume = 0.5;
+    await music.play();
+
+    setTimeout(() => {
+      const fade = setInterval(() => {
+        if (music.volume > 0.3) music.volume -= 0.01;
+        else { music.volume = 0.3; clearInterval(fade); }
+      }, 200);
+    }, 30000);
+  };
+
+  /* Gallery persistence */
+  const gallery = document.getElementById('gallery');
+  const uploadInput = document.getElementById('photoUpload');
+  const savedImages = JSON.parse(localStorage.getItem('valentineGallery')) || [];
+  savedImages.forEach(src => {
+    const img = document.createElement('img');
+    img.src = src;
+    gallery.appendChild(img);
+  });
+
+  uploadInput.addEventListener('change', () => {
+    [...uploadInput.files].forEach(file => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = document.createElement('img');
+        img.src = reader.result;
+        gallery.appendChild(img);
+        savedImages.push(reader.result);
+        localStorage.setItem('valentineGallery', JSON.stringify(savedImages));
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() === 'u') uploadInput.click();
+  });
+
+  /* Countdown */
+  const countdownEl = document.getElementById('countdown');
+  const target = new Date(new Date().getFullYear(), 1, 14);
+  setInterval(() => {
+    const diff = target - new Date();
+    if (diff <= 0) { countdownEl.textContent = "It's Valentine's Day 💖"; return; }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    countdownEl.textContent = `${days} days until our special day`;
+  }, 1000);
+</script>
+
+</body>
+</html>
+
